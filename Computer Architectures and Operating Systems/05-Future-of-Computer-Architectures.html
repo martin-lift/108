@@ -23,7 +23,17 @@
     .terms h3{margin-top:0}
     footer{margin-top:36px;border-top:1px solid #ccc;padding-top:18px}
     @media(max-width:520px){main{padding:22px 16px 40px}h1{font-size:28px}h2{font-size:24px}}
-  </style>
+  
+    .lesson-photo { max-width: 820px; margin: 1.4rem auto; padding: clamp(8px, 2vw, 14px); border: 1px solid #d6e2eb; border-radius: 10px; background: #f4f8fb; }
+    .lesson-photo a.photo-preview { display: block; width: fit-content; max-width: 100%; margin: auto; }
+    .lesson-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 540px; margin: auto; }
+    .lesson-photo figcaption { margin: .65rem auto 0; font-size: .95rem; line-height: 1.5; max-width: 74ch; }
+    .lesson-photo .photo-credit { display: block; margin-top: .25rem; font-size: .82rem; }
+    .lesson-photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 900px; margin: 1.4rem auto; }
+    .lesson-photo-pair .lesson-photo { width: 100%; box-sizing: border-box; margin: 0; }
+    .lesson-photo-pair img { max-height: 340px; }
+    @media (max-width: 620px) { .lesson-photo-pair { grid-template-columns: minmax(0, 1fr); } }
+</style>
 </head>
 <body>
 <main>
@@ -39,6 +49,11 @@
   <section class="part">
     <h2>1. Хетерогенни архитектури</h2>
     <p><strong>Хетерогенна архитектура</strong> означава, че в една система работят различни видове процесори и ускорители. Вместо един процесор да върши всичко, задачите се разпределят според това кой компонент може да ги изпълни най-бързо и най-ефективно.</p>
+<figure class="lesson-photo">
+<a class="photo-preview" href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_Board.jpg" aria-label="Отвори източника на снимката: Платката на Raspberry Pi 5 с видим чип и конектори"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Raspberry_Pi_5_Board.jpg/960px-Raspberry_Pi_5_Board.jpg" alt="Платката на Raspberry Pi 5 с видим чип и конектори" width="960" height="640" loading="lazy" decoding="async"></a>
+<figcaption>Raspberry Pi 5 е компютър на една платка. Основният му чип обединява CPU и графични блокове, а платката добавя връзки към външни устройства.<small class="photo-credit">Simon Waldherr · <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_Board.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
+</figure>
+
 <p><strong>Хетерогенна</strong> означава „съставена от различни видове“. При видеоразговор CPU може да управлява приложението, GPU да обработва много пиксели едновременно, а NPU да изпълнява модел за премахване на шума. Разпределението зависи от устройството и от това какво поддържа софтуерът.</p>
 
     <p>CPU е добър при общи задачи, операционна система и последователна логика. GPU е силен при огромен брой еднакви или сходни операции, които могат да се изпълняват паралелно. NPU е оптимизиран за операции, характерни за невронните мрежи.</p>
@@ -60,6 +75,11 @@
   <section class="part">
     <h2>2. Chiplet архитектури</h2>
     <p>При традиционния подход много функции се поставят върху един голям силициев кристал. При <strong>chiplet архитектурата</strong> системата се изгражда от няколко по-малки кристала, които са поставени в един общ корпус и са свързани с много бързи връзки.</p>
+<figure class="lesson-photo">
+<a class="photo-preview" href="https://commons.wikimedia.org/wiki/File:AMD@7nm(12nmIOD)@Zen2@Matisse@Ryzen_5_3600@100-000000031_BF_1923SUT_9HM6935R90062_DSCx12_CCD_polysilicon@makro.jpg" aria-label="Отвори източника на снимката: Макроснимка на отделен изчислителен чиплет от AMD Ryzen 5 3600"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/AMD%407nm%2812nmIOD%29%40Zen2%40Matisse%40Ryzen_5_3600%40100-000000031_BF_1923SUT_9HM6935R90062_DSCx12_CCD_polysilicon%40makro.jpg/960px-AMD%407nm%2812nmIOD%29%40Zen2%40Matisse%40Ryzen_5_3600%40100-000000031_BF_1923SUT_9HM6935R90062_DSCx12_CCD_polysilicon%40makro.jpg" alt="Макроснимка на отделен изчислителен чиплет от AMD Ryzen 5 3600" width="960" height="684" loading="lazy" decoding="async"></a>
+<figcaption>Това е един изчислителен чиплет от AMD Ryzen 5 3600. В общия корпус той работи с отделен кристал за вход и изход.<small class="photo-credit">FritzchensFritz · <a href="https://commons.wikimedia.org/wiki/File:AMD@7nm(12nmIOD)@Zen2@Matisse@Ryzen_5_3600@100-000000031_BF_1923SUT_9HM6935R90062_DSCx12_CCD_polysilicon@makro.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></small></figcaption>
+</figure>
+
 <p>Представи си един корпус с отделни кристали: един за процесорните ядра, друг за вход и изход. Тези кристали са <strong>чиплети</strong>, а бързият път за обмен между тях е <strong>интерконект</strong>. Разделянето позволява модулите да се комбинират, но забавянето при обмен може да намали ползата.</p>
 
     <p>Един chiplet може да съдържа CPU ядра, друг — входно-изходни контролери, трети — графични блокове, а четвърти — специализиран AI ускорител. Това позволява различните части да бъдат произвеждани по различни технологии и после да се комбинират.</p>
@@ -99,6 +119,11 @@
   <section class="part">
     <h2>4. Архитектури, създадени специално за AI</h2>
     <p>Изкуственият интелект използва огромен брой операции с матрици и вектори. Универсалният CPU може да ги изпълнява, но специализираният хардуер често прави това по-бързо и с по-малко енергия.</p>
+<figure class="lesson-photo">
+<a class="photo-preview" href="https://commons.wikimedia.org/wiki/File:TSUBAME4.0_P5160984.jpg" aria-label="Отвори източника на снимката: Четири ускорителя NVIDIA H100 във възел на TSUBAME 4.0"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/TSUBAME4.0_P5160984.jpg/960px-TSUBAME4.0_P5160984.jpg" alt="Четири ускорителя NVIDIA H100 във възел на TSUBAME 4.0" width="960" height="721" loading="lazy" decoding="async"></a>
+<figcaption>Четири графични ускорителя NVIDIA H100 в един възел на TSUBAME 4.0. Такива ускорители изпълняват множество числови операции паралелно, включително при задачи с AI.<small class="photo-credit">Fukumoto · <a href="https://commons.wikimedia.org/wiki/File:TSUBAME4.0_P5160984.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
+</figure>
+
 <p>При <strong>обучение</strong> моделът променя вътрешните си настройки с помощта на примери. При <strong>използване на обучен модел</strong> (<em>inference</em>) нов вход, например звук от микрофона, се обработва с вече научените настройки. Ускорителят помага за многократно повтарящите се числови операции.</p>
 
     <p>Затова се разработват NPU, AI ускорители и <strong>ASIC</strong> чипове за конкретни видове изчисления. Някои са насочени към обучение на големи модели в центрове за данни, а други към изпълнение на AI модели директно в телефон, лаптоп, автомобил или камера.</p>
@@ -119,6 +144,11 @@
   <section class="part">
     <h2>5. RISC-V и отворени архитектури</h2>
     <p>Една важна посока е развитието на <strong>RISC-V</strong> — отворен набор от машинни инструкции. Той определя какви инструкции разбира процесорът, но позволява различни организации да създават свои собствени реализации.</p>
+<figure class="lesson-photo">
+<a class="photo-preview" href="https://commons.wikimedia.org/wiki/File:SiFive_HiFive1_(31575892674).png" aria-label="Отвори източника на снимката: Платка за разработка SiFive HiFive1 с RISC-V процесор"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/SiFive_HiFive1_%2831575892674%29.png/960px-SiFive_HiFive1_%2831575892674%29.png" alt="Платка за разработка SiFive HiFive1 с RISC-V процесор" width="960" height="638" loading="lazy" decoding="async"></a>
+<figcaption>SiFive HiFive1 показва как отвореният набор инструкции RISC‑V се използва в конкретен продукт. Платката е предназначена за разработка и експерименти.<small class="photo-credit">Gareth Halfacree · <a href="https://commons.wikimedia.org/wiki/File:SiFive_HiFive1_(31575892674).png">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
+</figure>
+
 <p><strong>ISA</strong> описва какви машинни инструкции може да използва една програма. <strong>Реализация</strong> е конкретният хардуер, който ги изпълнява. Два процесора с RISC-V могат да поддържат общ основен набор, но да имат различни ядра, скорост или разширения. Съвместимостта зависи и от инструкциите, които програмата действително използва.</p>
 
     <p>Това дава свобода към основния набор от инструкции да се добавят специализирани разширения — например за криптография, обработка на сигнали или AI.</p>
@@ -196,6 +226,11 @@
     <div class="topic">
       <h3>Квантови компютри</h3>
       <p>Квантовите компютри използват кубити и явления от квантовата физика. Те не са „по-бързи компютри за всичко“. Само определени видове задачи могат потенциално да получат голямо ускорение.</p>
+<figure class="lesson-photo">
+<a class="photo-preview" href="https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg" aria-label="Отвори източника на снимката: IBM Quantum System One в изследователския център на IBM"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/IBM_Quantum_System_One.jpg/960px-IBM_Quantum_System_One.jpg" alt="IBM Quantum System One в изследователския център на IBM" width="960" height="1275" loading="lazy" decoding="async"></a>
+<figcaption>IBM Quantum System One е реална квантова система. Това е различна машина от планирания Starling, разгледан в урока за историческото развитие.<small class="photo-credit">OJB Quantum · <a href="https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption>
+</figure>
+
       <p>Затова вероятният модел е <strong>хибриден</strong>: обикновен компютър с CPU управлява програмата, а квантовият процесор получава само подходящите за него части от задачата.</p>
     </div>
 
