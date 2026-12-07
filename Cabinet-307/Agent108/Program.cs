@@ -18,6 +18,9 @@ public static class Agent108Taskbar {
 class Agent108 {
     [STAThread] static int Main(string[] args) {
         try {
+            if(args.Length==2 && args[0]=="capture-worker") return AgentScreenCapture.Worker(args[1]);
+            AgentScreenCapture.CleanupStale();
+            if(args.Length==2 && args[0]=="capture") return AgentScreenCapture.Capture(args[1]);
             var script = new StringBuilder();
             foreach (string resource in new[]{"Network.ps1","BrowserProcesses.ps1","BrowserGuard.ps1","GameProcesses.ps1","GameGuard.ps1","Main.ps1"}) {
                 using(var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resource))

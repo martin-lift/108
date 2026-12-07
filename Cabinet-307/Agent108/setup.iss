@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=Agent108
 AppName=Agent108
-AppVersion=1.3.0
+AppVersion=1.4.0
 SetupIconFile=assets\agent108.ico
 UninstallDisplayIcon={app}\Agent108.exe
 DefaultDirName={autopf}\Agent108
