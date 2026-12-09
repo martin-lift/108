@@ -1,0 +1,173 @@
+{
+  "mission_version": 4,
+  "mission_id": "it9-communication-devices-internet-open-20261209",
+  "mission_content": {
+    "title": "Комуникационни устройства и протоколи в интернет",
+    "description": "Мисия с 11 отворени въпроса по информационни технологии за 9. клас. След предаване на всеки отговор се показва предварително подготвен примерен отговор за самопроверка.",
+    "class_name": "9",
+    "subject": "Информационни технологии",
+    "category": "Компютърни мрежи",
+    "lesson": "Комуникационни устройства и протоколи в интернет",
+    "content_format": "text",
+    "steps": [
+      {
+        "id": "router",
+        "step_content": {
+          "type": "open_answer",
+          "title": "1. Какво е Router (маршрутизатор)?",
+          "instruction": "Комуникационни устройства\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "Маршрутизаторът (Router) е мрежово устройство, което свързва различни IP мрежи и препраща пакети между тях, като избира подходящ път според адреса на получателя. Например домашният рутер свързва локалната мрежа с мрежата на интернет доставчика."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      },
+      {
+        "id": "network-card",
+        "step_content": {
+          "type": "open_answer",
+          "title": "2. Какво е мрежова карта?",
+          "instruction": "Комуникационни устройства\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "Мрежовата карта, наричана още мрежов адаптер, е хардуерно устройство, чрез което компютърът изпраща и получава данни в мрежа. Тя може да е вградена или допълнително свързана и да осигурява кабелна Ethernet или безжична Wi-Fi връзка."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      },
+      {
+        "id": "mac-address",
+        "step_content": {
+          "type": "open_answer",
+          "title": "3. Какво е MAC адрес на мрежова карта (Media Access Control)?",
+          "instruction": "Комуникационни устройства\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "MAC адресът (Media Access Control) е адрес на мрежов интерфейс, използван при обмена на кадри в локална мрежа. При Ethernet и Wi-Fi обикновено е 48-битов и се записва като шест двойки шестнадесетични цифри, например 02:1A:2B:3C:4D:5E. Често се задава от производителя, но може да бъде променен или рандомизиран."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      },
+      {
+        "id": "protocol",
+        "step_content": {
+          "type": "open_answer",
+          "title": "4. Какво е протокол?",
+          "instruction": "Протоколи в интернет\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "Мрежовият протокол е съвкупност от правила за обмен на данни между устройства или програми. Той определя формата и значението на съобщенията и начина, по който участниците ги изпращат, получават и обработват."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      },
+      {
+        "id": "http",
+        "step_content": {
+          "type": "open_answer",
+          "title": "5. Какво е HTTP (Hypertext Transfer Protocol)?",
+          "instruction": "Протоколи в интернет\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "HTTP (Hypertext Transfer Protocol) е протокол за обмен на уеб ресурси между клиент, например браузър, и уеб сървър. Клиентът изпраща заявка, а сървърът връща отговор със статус и евентуално съдържание, например HTML страница или изображение. HTTPS осигурява защитен HTTP обмен чрез криптирана връзка."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      },
+      {
+        "id": "file",
+        "step_content": {
+          "type": "open_answer",
+          "title": "6. Какво е файл (File)?",
+          "instruction": "Протоколи в интернет\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "Файлът (File) е именувана съвкупност от данни, съхранена и управлявана като едно цяло във файлова система. Той може да съдържа текст, изображение, звук, видео или програмен код. Например urok.txt е име на текстов файл."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      },
+      {
+        "id": "ftp",
+        "step_content": {
+          "type": "open_answer",
+          "title": "7. Какво е FTP (File Transfer Protocol)?",
+          "instruction": "Протоколи в интернет\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "FTP (File Transfer Protocol) е протокол за прехвърляне на файлове между клиент и сървър в мрежа. Позволява например качване и изтегляне на файлове. Стандартният FTP не криптира данните и паролите."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      },
+      {
+        "id": "ip",
+        "step_content": {
+          "type": "open_answer",
+          "title": "8. Какво е IP (Internet Protocol)?",
+          "instruction": "Протоколи в интернет\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "IP (Internet Protocol) е протокол за адресиране и пренос на пакети между свързани мрежи. Пакетите съдържат IP адреси на подателя и получателя, по които маршрутизаторите ги препращат. Самият IP не гарантира доставянето или реда на пакетите. Използват се IPv4 и IPv6."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      },
+      {
+        "id": "dns-system",
+        "step_content": {
+          "type": "open_answer",
+          "title": "9. Какво е DNS (Domain Name System)?",
+          "instruction": "Протоколи в интернет\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "DNS (Domain Name System) е разпределена йерархична система за домейнови имена. Тя съхранява DNS записи и позволява например по домейново име да се намери съответният IP адрес. Така можем да използваме запомнящи се имена вместо да помним числовите адреси."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      },
+      {
+        "id": "dns-server",
+        "step_content": {
+          "type": "open_answer",
+          "title": "10. Какво е DNS (Domain Name Server)?",
+          "instruction": "Протоколи в интернет\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "DNS сървърът (Domain Name Server) е сървърна програма или компютър, който обслужва DNS заявки и връща DNS записи, например IP адрес за домейново име. Според ролята си той може да пази авторитетни записи или да търси и кешира отговори. Domain Name System означава цялата система, а Domain Name Server — сървър, участващ в нея."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      },
+      {
+        "id": "top-level-domain",
+        "step_content": {
+          "type": "open_answer",
+          "title": "11. Дайте пример за домейн от първо ниво",
+          "instruction": "Протоколи в интернет\n\nОтговори със свои думи. След предаване на отговора ще видиш примерен отговор за самопроверка.",
+          "reference_answer": "Пример за домейн от първо ниво е .bg — домейнът за България. Други примери са .com, .org и .net. В името example.bg частта bg е домейнът от първо ниво, а example е от второ ниво."
+        },
+        "step_rules": {
+          "time_limit_seconds": 0,
+          "automatic_feedback": true,
+          "ai_feedback": false
+        }
+      }
+    ]
+  },
+  "mission_rules": {
+    "allow_back_navigation": true,
+    "show_progress_panel": true
+  }
+}
