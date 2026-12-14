@@ -6,6 +6,14 @@ function ConvertTo-GamePatterns($Values) {
         $fragment = $value.Trim()
         if ($fragment.Length -lt 3) { continue }
         if ($fragment.Length -gt 260 -or $fragment.Contains("`n") -or $fragment.Contains("`r")) { throw 'Invalid process fragment.' }
+        if ($fragment.Contains('|')) {
+            $parts = $fragment.Split('|')
+            if ($parts.Count -ne 2 -or $parts[0].Trim().Length -lt 3 -or
+                $parts[1] -notmatch '^\s*package-contains\s*=\s*(.+?)\s*$' -or $Matches[1].Trim().Length -lt 3) {
+                throw 'Expected: name fragment | package-contains=package fragment (at least 3 characters each).'
+            }
+            $fragment = $parts[0].Trim() + ' | package-contains=' + $Matches[1].Trim()
+        }
         if ($seen.Add($fragment)) { $fragment }
     }
 }
@@ -26,24 +34,59 @@ function Set-GamePatterns([string]$Hex) {
     Set-ItemProperty -LiteralPath $key -Name GamePatterns -Value (ConvertTo-Json -InputObject $patterns -Compress)
 }
 function Get-ClassroomGameStopCommand {
-    {
+    $command = {
         param([string]$ExpectedName, [string]$TeacherName, [string[]]$Patterns = @('RobloxPlayerBeta', 'RobloxPlayer'))
         $ErrorActionPreference = 'Stop'
         if ([string]::IsNullOrWhiteSpace($ExpectedName) -or
             $env:COMPUTERNAME -ine $ExpectedName -or $env:COMPUTERNAME -ieq $TeacherName) {
             throw "Unexpected remote identity: $env:COMPUTERNAME (expected $ExpectedName)."
         }
-        $names = @($Patterns | ForEach-Object { $_.Trim() } | Where-Object { $_.Length -ge 3 })
+        $rules = @(foreach ($rule in @(ConvertTo-GamePatterns $Patterns)) {
+            $parts=$rule.Split('|')
+            [pscustomobject]@{Name=$parts[0].Trim(); Package=$(if($parts.Count -eq 2){$parts[1].Substring($parts[1].IndexOf('=')+1).Trim()}else{''})}
+        })
+        if (@($rules | Where-Object Package).Count -gt 0 -and -not ('Agent108.ProcessPackage' -as [type])) {
+            Add-Type -TypeDefinition @'
+using System;
+using System.Text;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+namespace Agent108 {
+    public static class ProcessPackage {
+        [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true)]
+        private static extern int GetPackageFullName(IntPtr process, ref uint length, StringBuilder name);
+        public static string Read(IntPtr process) {
+            uint length=0;
+            int result=GetPackageFullName(process, ref length, null);
+            if(result==15700) return null; // APPMODEL_ERROR_NO_PACKAGE
+            if(result!=122) throw new Win32Exception(result);
+            var name=new StringBuilder((int)length);
+            result=GetPackageFullName(process, ref length, name);
+            if(result!=0) throw new Win32Exception(result);
+            return name.ToString();
+        }
+    }
+}
+'@
+        }
+        $notes = [Collections.Generic.List[string]]::new()
         function Matches-GameProcess($process) {
             if ($process.Id -eq $PID -or $process.Id -le 4 -or $process.ProcessName -in @('Agent108','powershell','pwsh','wininit','winlogon','csrss','lsass','services','svchost','smss','System','Registry')) { return $false }
-            foreach ($fragment in $names) {
-                if ($process.ProcessName.IndexOf($fragment, [StringComparison]::OrdinalIgnoreCase) -ge 0) { return $true }
+            $packageRead=$false; $package=''
+            foreach ($rule in $rules) {
+                if ($process.ProcessName.IndexOf($rule.Name, [StringComparison]::OrdinalIgnoreCase) -lt 0) { continue }
+                if (-not $rule.Package) { return $true }
+                if (-not $packageRead) {
+                    try { $package=[Agent108.ProcessPackage]::Read($process.Handle) }
+                    catch { $notes.Add("Package identity unreadable for PID $($process.Id): $($_.Exception.Message)") }
+                    $packageRead=$true
+                }
+                if ($package -and $package.IndexOf($rule.Package,[StringComparison]::OrdinalIgnoreCase) -ge 0) { return $true }
             }
             return $false
         }
         $before = @(Get-Process -ErrorAction Stop | Where-Object { Matches-GameProcess $_ })
         $stopped = 0
-        $notes = @()
         foreach ($process in $before) {
             try {
                 # Hold the OS process handle, so PID reuse cannot target a different app.
@@ -52,15 +95,15 @@ function Get-ClassroomGameStopCommand {
                 if (-not (Matches-GameProcess $process)) { continue }
                 $process.Kill()
                 if ($process.WaitForExit(1000)) { $stopped++ }
-                else { $notes += "Exit not confirmed for $($process.ProcessName), PID $($process.Id)." }
+                else { $notes.Add("Exit not confirmed for $($process.ProcessName), PID $($process.Id).") }
             } catch {
-                $notes += "PID $($process.Id): $($_.Exception.Message)"
+                $notes.Add("PID $($process.Id): $($_.Exception.Message)")
             } finally { $process.Dispose() }
         }
         Start-Sleep -Milliseconds 500
         $remaining = @(Get-Process -ErrorAction Stop | Where-Object { Matches-GameProcess $_ })
         foreach ($process in $remaining) {
-            $notes += "Remaining: $($process.ProcessName), PID $($process.Id)."
+            $notes.Add("Remaining: $($process.ProcessName), PID $($process.Id).")
             $process.Dispose()
         }
         [pscustomobject]@{
@@ -69,4 +112,7 @@ function Get-ClassroomGameStopCommand {
             Stopped = $stopped; Remaining = $remaining.Count; Diagnostics = ($notes -join "`n")
         }
     }
+    # Include the parser in the remote command; never interpolate user rules as code.
+    $body=$command.ToString()
+    [scriptblock]::Create($body.Insert($body.IndexOf('$ErrorActionPreference'), "function ConvertTo-GamePatterns {`n${function:ConvertTo-GamePatterns}`n}`n"))
 }

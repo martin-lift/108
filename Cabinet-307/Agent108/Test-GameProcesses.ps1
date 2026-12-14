@@ -59,3 +59,43 @@ if($values.Count -ne 1 -or $values[0] -ne 'xyz'){throw 'Saved list normalization
 function Get-ItemProperty { $null }
 if (@(Read-GamePatterns).Count -ne 2) { throw 'Missing list defaults failed' }
 'PASS: persisted empty list, normalization and defaults'
+
+# Simulated package API: handles represent correct, wrong, absent and unreadable identities.
+Add-Type -TypeDefinition @'
+using System;
+namespace Agent108 {
+    public static class ProcessPackage {
+        public static string Read(IntPtr handle) {
+            switch(handle.ToInt32()) {
+                case 11: return "CleverAppsPteLtd.MergeLagoon_1.519.4.0_x64__gv7qvy9wkjyd0";
+                case 12: return "OtherStudio.DifferentGame_1.0.0.0_x64__publisher";
+                case 13: return null;
+                case 14: throw new UnauthorizedAccessException("simulated package access denied");
+                case 15: return "cleverappspteltd.mergelagoon_9.0.0.0_x64__gv7qvy9wkjyd0";
+                default: throw new Exception("Unexpected test handle");
+            }
+        }
+    }
+}
+'@
+$pattern='proj.microsoft2 | package-contains=CleverAppsPteLtd.MergeLagoon'
+$normalized=@(ConvertTo-GamePatterns @(' proj.microsoft2 | PACKAGE-CONTAINS = CleverAppsPteLtd.MergeLagoon ', $pattern.ToUpperInvariant()))
+Assert ($normalized.Count -eq 1 -and $normalized[0] -ceq $pattern) 'Package normalization failed'
+foreach($bad in @('abc | folder=game','abc | package-contains=','xy | package-contains=game','abc | package-contains=xy','abc | package-contains=game | extra')) {
+    $failed=$false;try {ConvertTo-GamePatterns @($bad) | Out-Null}catch{$failed=$true}
+    Assert $failed 'Invalid package condition accepted'
+}
+$script:Processes=@(foreach($handle in 11..15){$p=New-FakeProcess 'prefix-PROJ.MICROSOFT2-helper';$p.Handle=$handle;$p})
+$other=New-FakeProcess 'DifferentGame';$other.Handle=11;$script:Processes+=@($other)
+$r=& $command $env:COMPUTERNAME 'OTHER' -Patterns @($pattern)
+Assert ($r.Stopped -eq 2) 'Package AND name matching, case or updated package version failed'
+Assert ($script:Processes[0].Kills -eq 1 -and $script:Processes[4].Kills -eq 1) 'Correct packages not stopped'
+Assert (@($script:Processes | Where-Object { $_.Handle -in 12,13,14 -and $_.Kills -ne 0 }).Count -eq 0) 'Wrong, missing or unreadable package stopped'
+Assert ($other.Kills -eq 0) 'Package match bypassed name fragment'
+Assert ($r.Diagnostics -match 'package access denied') 'Unreadable package not reported'
+$script:Processes=@(New-FakeProcess 'proj.microsoft2');$script:Processes[0].Handle=13
+$r=& $command $env:COMPUTERNAME 'OTHER' -Patterns @('proj.microsoft2')
+Assert ($r.Stopped -eq 1) 'Legacy name-only rule now requires a package'
+Set-GamePatterns (Encode ('["'+$pattern+'"]'))
+Assert ($script:SavedPatterns -eq ('["'+$pattern+'"]')) 'Package rule registry round trip failed'
+'PASS: package rules: name AND package, literal fragments, case, versions, no/wrong/unreadable package, legacy and persistence'
