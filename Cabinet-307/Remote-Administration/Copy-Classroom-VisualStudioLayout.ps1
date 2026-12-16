@@ -5,6 +5,7 @@ param(
     [string]$LayoutPath='D:\Install\VSDownload\VSOffline',
     [string]$Destination='C:\307\Install\VSOffline',
     [string]$PilotRunDirectory='',
+    [ValidatePattern('^[A-Za-z0-9-]+$')][string]$ReportPrefix='Copy',
     [switch]$CheckOnly
 )
 $ErrorActionPreference='Stop'
@@ -19,8 +20,8 @@ if($CheckOnly){[pscustomobject]@{Version=$catalog.info.productDisplayVersion;Fil
 $reportRoot=Join-Path $PSScriptRoot 'Reports'
 New-Item -ItemType Directory -Path $reportRoot -Force|Out-Null
 $runId=Get-Date -Format 'yyyyMMdd-HHmmss'
-$reportPath=Join-Path $reportRoot ('Copy-'+$runId+'.json')
-$currentPath=Join-Path $reportRoot 'Copy-Current.json'
+$reportPath=Join-Path $reportRoot ($ReportPrefix+'-'+$runId+'.json')
+$currentPath=Join-Path $reportRoot ($ReportPrefix+'-Current.json')
 $state=[ordered]@{RunId=$runId;Phase='AwaitingCredential';Updated='';Version=$catalog.info.productDisplayVersion;Source=$LayoutPath;Destination=$Destination;Files=$manifest.Count;Bytes=$totalBytes;Report=$reportPath;Active=@();Results=@();Pilot=$null;Reason=''}
 $active=@();$results=@();$pilotSession=$null;$inputCredential=$null
 function Save-CopyState {
@@ -71,9 +72,10 @@ function Finish-Copies {
                 }
                 $count
             }
-            $script:results+=[pscustomobject]@{Computer=$item.Name;Status='COPIED_VERIFIED';Path=$item.Destination;VerifiedFiles=$verified;Bytes=$totalBytes;RobocopyExitCode=$code}
+                $script:results+=[pscustomobject]@{Computer=$item.Name;Status='COPIED_VERIFIED';Path=$item.Destination;VerifiedFiles=[int]$verified;Bytes=$totalBytes;RobocopyExitCode=$code}
         }catch{$script:results+=[pscustomobject]@{Computer=$item.Name;Status='FAILED';Path=$item.Destination;Reason=$_.Exception.Message}}
         finally{
+            if($item.ShareName){Invoke-Command -Session $item.Session -ArgumentList $item.ShareName -ScriptBlock {param($share) Remove-SmbShare -Name $share -Force -ErrorAction SilentlyContinue} -ErrorAction SilentlyContinue}
             Remove-PSDrive -Name $item.DriveName -ErrorAction SilentlyContinue
             Remove-PSSession $item.Session -ErrorAction SilentlyContinue
             $script:active=@($script:active|Where-Object {$_.Name -ne $item.Name})
@@ -90,11 +92,12 @@ try{
     $state.Phase='Copying';Save-CopyState
     if($PilotRunDirectory){try{$pilotSession=Open-VerifiedSession '307-Student-09';Read-Pilot}catch{$state.Pilot=[pscustomobject]@{Status='UNKNOWN';Reason=$_.Exception.Message}}}
     foreach($number in @($Numbers|Sort-Object -Unique)){
-        $name='307-Student-{0:D2}' -f $number;$session=$null;$driveName='VSLayout'+$number
+        $name='307-Student-{0:D2}' -f $number;$session=$null;$driveName='VSLayout'+$number;$shareName=''
         try{
             $session=Open-VerifiedSession $name
-            $existing=Invoke-Command -Session $session -ArgumentList $name,$Destination,$totalBytes,$number -ScriptBlock {
-                param($expected,$destination,$bytes,$number)
+            $catalogHash=($manifest|Where-Object {$_.Path -eq 'Catalog.json'}).SHA256
+            $existing=Invoke-Command -Session $session -ArgumentList $name,$Destination,$totalBytes,$number,$catalogHash -ScriptBlock {
+                param($expected,$destination,$bytes,$number,$catalogHash)
                 if($env:COMPUTERNAME -ine $expected){throw 'Identity mismatch'}
                 if($number -eq 27){foreach($path in @('D:\Install\VSDownload\VSOffline','C:\Install\VSDownload\VSOffline','C:\307\Install\VSOffline','D:\307\Install\VSOffline')){if(Test-Path -LiteralPath (Join-Path $path 'Catalog.json')){return $path}}}
                 $drive=$destination.Substring(0,2)
@@ -102,7 +105,7 @@ try{
                 if(-not $disk -or $disk.FreeSpace -lt ($bytes+512MB)){throw "Insufficient free space on $drive for package copy; no files removed."}
                 if(Test-Path -LiteralPath $destination){
                     $catalog=Join-Path $destination 'Catalog.json'
-                    if(Test-Path -LiteralPath $catalog){throw 'Destination already contains a package; not overwritten.'}
+                    if((Test-Path -LiteralPath $catalog) -and (Get-FileHash -LiteralPath $catalog -Algorithm SHA256).Hash -ne $catalogHash){throw 'Destination contains a different package; not overwritten.'}
                 }
                 New-Item -ItemType Directory -Path $destination -Force|Out-Null
                 return ''
@@ -110,14 +113,31 @@ try{
             if($existing){$results+=[pscustomobject]@{Computer=$name;Status='PACKAGE_ALREADY_PRESENT';Path=[string]$existing};Remove-PSSession $session;$session=$null;Save-CopyState;continue}
             $credential=[pscredential]::new("$name\108SU",$inputCredential.Password)
             $shareRoot='\\'+$name+'.local\'+$Destination.Substring(0,1)+'$'
-            New-PSDrive -Name $driveName -PSProvider FileSystem -Root $shareRoot -Credential $credential -Scope Script|Out-Null
             $unc=$shareRoot+$Destination.Substring(2)
+            try{New-PSDrive -Name $driveName -PSProvider FileSystem -Root $shareRoot -Credential $credential -Scope Script -ErrorAction Stop|Out-Null}
+            catch{
+                $shareName='VS307-'+$runId+'-'+$number
+                Invoke-Command -Session $session -ArgumentList $name,$Destination,$shareName -ScriptBlock {
+                    param($expected,$directory,$share)
+                    if($env:COMPUTERNAME -ine $expected){throw 'Identity mismatch'}
+                    $account=$env:COMPUTERNAME+'\108SU'
+                    $acl=Get-Acl -LiteralPath $directory
+                    $acl.AddAccessRule((New-Object Security.AccessControl.FileSystemAccessRule($account,'Modify','ContainerInherit,ObjectInherit','None','Allow')))
+                    Set-Acl -LiteralPath $directory -AclObject $acl
+                    New-SmbShare -Name $share -Path $directory -ChangeAccess $account|Out-Null
+                }
+                $shareRoot='\\'+$name+'.local\'+$shareName;$unc=$shareRoot
+                New-PSDrive -Name $driveName -PSProvider FileSystem -Root $shareRoot -Credential $credential -Scope Script -ErrorAction Stop|Out-Null
+            }
             $logPath=Join-Path $reportRoot ($runId+'-'+$name+'-copy.log')
             $arguments='"'+$LayoutPath+'" "'+$unc+'" /E /Z /R:1 /W:2 /COPY:DAT /DCOPY:DA /XJ /NP /NFL /NDL /NJH /NJS /MT:4 /LOG:"'+$logPath+'"'
-            $process=Start-Process -FilePath 'robocopy.exe' -ArgumentList $arguments -WindowStyle Hidden -PassThru
-            $active+=[pscustomobject]@{Name=$name;Session=$session;DriveName=$driveName;Process=$process;Destination=$Destination}
+            $startInfo=New-Object Diagnostics.ProcessStartInfo
+            $startInfo.FileName='robocopy.exe';$startInfo.Arguments=$arguments;$startInfo.UseShellExecute=$false;$startInfo.CreateNoWindow=$true
+            $process=New-Object Diagnostics.Process;$process.StartInfo=$startInfo
+            if(-not $process.Start()){throw 'Cannot start robocopy'}
+            $active+=[pscustomobject]@{Name=$name;Session=$session;DriveName=$driveName;ShareName=$shareName;Process=$process;Destination=$Destination}
             $session=$null;Save-CopyState
-        }catch{$results+=[pscustomobject]@{Computer=$name;Status='FAILED';Reason=$_.Exception.Message};Remove-PSDrive -Name $driveName -ErrorAction SilentlyContinue}
+        }catch{$results+=[pscustomobject]@{Computer=$name;Status='FAILED';Reason=$_.Exception.Message};if($shareName -and $session){Invoke-Command -Session $session -ArgumentList $shareName -ScriptBlock {param($share) Remove-SmbShare -Name $share -Force -ErrorAction SilentlyContinue} -ErrorAction SilentlyContinue};Remove-PSDrive -Name $driveName -ErrorAction SilentlyContinue}
         finally{if($null -ne $session){Remove-PSSession $session -ErrorAction SilentlyContinue}}
         Finish-Copies
     }

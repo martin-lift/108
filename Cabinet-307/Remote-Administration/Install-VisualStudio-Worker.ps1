@@ -23,10 +23,20 @@ function Save-State([string]$Stage) {
 function Invoke-LoggedProcess([string]$Executable, [string]$Arguments, [string]$Name, [string]$WorkingDirectory) {
     $out=Join-Path $RunDirectory ($Name+'.stdout.log')
     $err=Join-Path $RunDirectory ($Name+'.stderr.log')
-    $process=Start-Process -FilePath $Executable -ArgumentList $Arguments -WorkingDirectory $WorkingDirectory -WindowStyle Hidden -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
+    $startInfo=New-Object Diagnostics.ProcessStartInfo
+    $startInfo.FileName=$Executable; $startInfo.Arguments=$Arguments; $startInfo.WorkingDirectory=$WorkingDirectory
+    $startInfo.UseShellExecute=$false; $startInfo.CreateNoWindow=$true
+    $startInfo.RedirectStandardOutput=$true; $startInfo.RedirectStandardError=$true
+    $process=New-Object Diagnostics.Process; $process.StartInfo=$startInfo
+    if (-not $process.Start()) { throw "Unable to start $Executable" }
+    $stdout=$process.StandardOutput.ReadToEndAsync(); $stderr=$process.StandardError.ReadToEndAsync()
     while (-not $process.WaitForExit(15000)) { Save-State $state.Stage }
     $process.WaitForExit()
-    [pscustomobject]@{ ExitCode=$process.ExitCode; Output=(Get-Content -LiteralPath $out -Raw -ErrorAction SilentlyContinue); ErrorOutput=(Get-Content -LiteralPath $err -Raw -ErrorAction SilentlyContinue) }
+    $exitCode=$process.ExitCode; $output=$stdout.GetAwaiter().GetResult(); $errorOutput=$stderr.GetAwaiter().GetResult()
+    $output | Set-Content -LiteralPath $out -Encoding UTF8
+    $errorOutput | Set-Content -LiteralPath $err -Encoding UTF8
+    $process.Dispose()
+    [pscustomobject]@{ ExitCode=$exitCode; Output=$output; ErrorOutput=$errorOutput }
 }
 try {
     Save-State 'Preflight'

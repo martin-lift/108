@@ -55,6 +55,16 @@ function Start-StudentInstall([int]$Number){
     $session=$null
     try{
         $session=Open-StudentSession $name
+        if ($Number -eq $Pilot) {
+            Invoke-Command -Session $session -ArgumentList $name -ScriptBlock {
+                param($expected)
+                if($env:COMPUTERNAME -ine $expected){throw 'Identity mismatch'}
+                $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+                $instances=if(Test-Path -LiteralPath $vswhere){& $vswhere -all -prerelease -products '*' -format json -utf8|Out-String}else{'[]'}
+                $logs=@(Get-ChildItem -LiteralPath "$env:SystemRoot\SystemTemp" -Filter 'dd_bootstrapper*.log' -ErrorAction SilentlyContinue|Sort-Object LastWriteTime -Descending|Select-Object -First 2|ForEach-Object {[pscustomobject]@{Path=$_.FullName;Tail=(Get-Content -LiteralPath $_.FullName -Tail 100|Out-String)}})
+                [pscustomobject]@{Computer=$env:COMPUTERNAME;InstancesJson=$instances;InstallerProcesses=@(Get-Process -Name setup,vs_installer,vs_installershell -ErrorAction SilentlyContinue|Select-Object Name,Id);BootstrapperLogs=$logs}
+            } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $reportDir ($name+'-preflight.json')) -Encoding UTF8
+        }
         $remoteDirectory=Invoke-Command -Session $session -ArgumentList $name,$runId -ScriptBlock {
             param($expected,$run)
             if($env:COMPUTERNAME -ine $expected){throw 'Identity mismatch'}
@@ -138,7 +148,7 @@ function Update-Active {
             if($null -ne $status){$item.Stage=$status.Stage}
             if($null -ne $status -and $status.Status -in 'SUCCESS','FAILED'){
                 $script:results+=$status
-                Copy-Item -FromSession $item.Session -LiteralPath (Join-Path $item.RemoteDirectory 'status.json') -Destination (Join-Path $reportDir ($item.Name+'.json'))
+                Copy-Item -FromSession $item.Session -LiteralPath $item.RemoteDirectory -Destination (Join-Path $reportDir $item.Name) -Recurse
                 Invoke-Command -Session $item.Session -ArgumentList $item.TaskName -ScriptBlock {param($taskName) Unregister-ScheduledTask -TaskName $taskName -Confirm:$false} -ErrorAction SilentlyContinue
                 Remove-PSSession $item.Session
                 $script:active=@($script:active|Where-Object {$_.Name -ne $item.Name})
