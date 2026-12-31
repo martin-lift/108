@@ -7,7 +7,7 @@ print(20 - 6 - 2)</code></pre></div><div><h3>C#</h3><pre><code data-language="cs
 
 Console.WriteLine(2 + 3 * 4);
 Console.WriteLine((2 + 3) * 4);
-Console.WriteLine(20 - 6 - 2);</code></pre></div></div><p><strong>Изход на двете програми:</strong></p><pre class="output">14
+Console.WriteLine(20 - 6 - 2);</code></pre></div></div><p><strong>Изход на програмата (Python и C#):</strong></p><pre class="output">14
 20
 12</pre></section>
 <p>Скобите могат и само да направят намерението по-ясно. Например a + (b * c) има същия резултат като a + b * c. В математическа формула понякога пишем 2(a + b), но в програмния код умножението трябва да е изрично: <code>2 * (a + b)</code>.</p>
@@ -17,7 +17,7 @@ using System.Globalization;
 
 double result = 7.0 / 2;
 Console.WriteLine(
-    result.ToString(CultureInfo.InvariantCulture));</code></pre></div></div><p><strong>Изход на двете програми:</strong></p><pre class="output">3.5</pre></section>
+    result.ToString(CultureInfo.InvariantCulture));</code></pre></div></div><p><strong>Изход на програмата (Python и C#):</strong></p><pre class="output">3.5</pre></section>
 <p class="note"><strong>Внимавай:</strong> в C# <code>double result = 7 / 2;</code> първо пресмята целочисленото деление и получава 3, после го записва като double. Типът на променливата отляво не връща вече загубената дробна част. Напиши 7.0 / 2 или използвай дробна стойност в израза.</p>
 <h2>6. Средно аритметично и проследяване</h2><p><strong>Средно аритметично</strong> на две числа е сборът им, разделен на 2. За a = 7 и b = 4 изразът (a + b) / 2 трябва да даде 5.5. В C# използваме 2.0, за да запазим дробната част.</p><section class="programs"><h2>7. Намери средното на две цели числа</h2><p>Първо се намира сборът 11, после той се дели на 2. Без скобите a + b / 2 би означавало друга последователност на действията.</p><div class="code-grid"><div><h3>Python</h3><pre><code data-language="python">a = 7
 b = 4
@@ -29,6 +29,6 @@ int a = 7;
 int b = 4;
 double average = (a + b) / 2.0;
 Console.WriteLine(
-    average.ToString(CultureInfo.InvariantCulture));</code></pre></div></div><p><strong>Изход на двете програми:</strong></p><pre class="output">5.5</pre></section>
+    average.ToString(CultureInfo.InvariantCulture));</code></pre></div></div><p><strong>Изход на програмата (Python и C#):</strong></p><pre class="output">5.5</pre></section>
 <h2>8. Нула и ограничения на типовете</h2><p>В задачите с деление знаменателят трябва да е различен от 0. Това е условие за допустим вход. Поведението на инструментите при деление на нула зависи от типа и езика; не използваме такъв вход като нормално пресмятане.</p><p>При целите числа в C# резултатът трябва да се побира в избрания тип. При float и double продължава да важи ограничената точност от урок 24. Когато сравняваш решение на ръка и програмата, проверявай не само формулата, но и типовете на операндите.</p>
 <h2>9. Упражнения</h2><ol><li>Пресметни първо на ръка: 18 - 3 * 4; (18 - 3) * 4; 20 - (6 - 2).</li><li>Какви са стойностите на 9 / 2 в Python и на 9 / 2 и 9.0 / 2 в C#?</li><li>Защо double average = (7 + 4) / 2; не дава 5.5 в C#? Поправи израза.</li><li>Намери средното на 10 и 3 на двата езика.</li><li>Запиши с изричен знак за умножение формулата за обиколка 2(a + b).</li></ol><details><summary>Отговори</summary><ol><li>6; 60; 16.</li><li>4.5; 4; 4.5.</li><li>Двата операнда на делението са цели; използвай (7 + 4) / 2.0.</li><li>6.5.</li><li>2 * (a + b).</li></ol></details><p class="note"><strong>Запомни:</strong> скобите задават групирането, а типовете определят поведението на операциите. При C# целочисленото деление не става дробно само защото резултатът се присвоява на double.</p><details><summary>Справка</summary><p><a href="https://docs.python.org/3/reference/expressions.html">Python: изрази и приоритет</a> · <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators">C#: аритметични оператори</a></p></details><nav class="lesson-nav" aria-label="Навигация между уроците"><a rel="prev" href="25-Input-and-Type-Conversion.html">← Урок 25</a><a rel="next" href="27-Integer-Division-and-Remainder.html">Урок 27 →</a></nav></main><footer>Програмиране · 11. клас</footer></body></html>

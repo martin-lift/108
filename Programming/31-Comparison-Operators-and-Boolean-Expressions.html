@@ -17,13 +17,13 @@ Console.WriteLine(a != b);
 Console.WriteLine(a &lt; b);
 Console.WriteLine(a &lt;= b);
 Console.WriteLine(a &gt; b);
-Console.WriteLine(a &gt;= b);</code></pre></div></div><p><strong>Изход на двете програми:</strong></p><pre class="output">True
+Console.WriteLine(a &gt;= b);</code></pre></div></div><p><strong>Изход на програмата (Python и C#):</strong></p><pre class="output">True
 False
 False
 True
 False
 True</pre></section>
-<h2>4. Присвояване и сравнение</h2><p>От урок 23 знаеш, че <code>=</code> задава стойност. При <code>quantity = 10</code> променяме quantity. При <code>quantity == 10</code> само проверяваме дали текущата стойност е 10. Самото сравнение не променя quantity.</p><p>Логическият резултат може да се пази в променлива с ясно име. В C# я декларираме като bool. В Python името получава логическата стойност от израза.</p><section class="programs" data-input="[&quot;10&quot;]" data-tests="[{&quot;input&quot;: [&quot;9&quot;], &quot;expected&quot;: &quot;False\n9&quot;}, {&quot;input&quot;: [&quot;11&quot;], &quot;expected&quot;: &quot;True\n11&quot;}, {&quot;input&quot;: [&quot;0&quot;], &quot;expected&quot;: &quot;False\n0&quot;}]"><h2>5. Провери минимален брой</h2><p>Условието е „поне 10“, затова самата граница 10 трябва да се приема. Второто извеждане показва, че проверката не е променила входната стойност.</p><p><strong>Въведи последователно:</strong> <code>10</code>. След всяка стойност натисни Enter.</p><div class="code-grid"><div><h3>Python</h3><pre><code data-language="python">quantity = int(input())
+<h2>4. Присвояване и сравнение</h2><p>От урок 23 знаеш, че <code>=</code> задава стойност. При <code>quantity = 10</code> променяме quantity. При <code>quantity == 10</code> само проверяваме дали текущата стойност е 10. Самото сравнение не променя quantity.</p><p>Логическият резултат може да се пази в променлива с ясно име. В C# я декларираме като bool. В Python името получава логическата стойност от израза.</p><section class="programs" data-input="[&quot;10&quot;]" data-tests="[{&quot;input&quot;: [&quot;9&quot;], &quot;expected&quot;: &quot;False\n9&quot;}, {&quot;input&quot;: [&quot;11&quot;], &quot;expected&quot;: &quot;True\n11&quot;}, {&quot;input&quot;: [&quot;0&quot;], &quot;expected&quot;: &quot;False\n0&quot;}]"><h2>5. Провери минимален брой</h2><p>Условието е „поне 10“, затова самата граница 10 трябва да се приема. Второто извеждане показва, че проверката не е променила входната стойност.</p><p><strong>Въведени данни:</strong> <code>10</code>. Подай всяка стойност на отделен ред и натисни Enter.</p><div class="code-grid"><div><h3>Python</h3><pre><code data-language="python">quantity = int(input())
 has_minimum = quantity &gt;= 10
 print(has_minimum)
 print(quantity)</code></pre></div><div><h3>C#</h3><pre><code data-language="csharp">using System;
@@ -31,7 +31,7 @@ print(quantity)</code></pre></div><div><h3>C#</h3><pre><code data-language="csha
 int quantity = int.Parse(Console.ReadLine() ?? &quot;&quot;);
 bool hasMinimum = quantity &gt;= 10;
 Console.WriteLine(hasMinimum);
-Console.WriteLine(quantity);</code></pre></div></div><p><strong>Изход на двете програми:</strong></p><pre class="output">True
+Console.WriteLine(quantity);</code></pre></div></div><p><strong>Изход на програмата (Python и C#):</strong></p><pre class="output">True
 10</pre></section>
 <h2>6. Гранични случаи</h2><p><strong>Граничен случай</strong> е вход близо до стойност, при която резултатът от условието се променя. За „поне 10“ провери 9, 10 и 11. Това различава правилното >= от погрешно използваното >.</p><div class="table-scroll"><table><thead><tr><th>quantity</th><th>quantity &gt; 10</th><th>quantity &gt;= 10</th></tr></thead><tbody><tr><td>9</td><td>Невярно</td><td>Невярно</td></tr><tr><td>10</td><td>Невярно</td><td>Вярно</td></tr><tr><td>11</td><td>Вярно</td><td>Вярно</td></tr></tbody></table></div><p>Свързвай думите с точния оператор: „над 10“ означава > 10; „поне 10“ — >= 10; „под 10“ — < 10; „най-много 10“ — <= 10. Уточняването на границата е част от разбирането на задачата.</p>
 <h2>7. Сравняване на резултат от изчисление</h2><p>В логическия израз могат да участват и аритметични действия. Първо намираме числовите стойности, после ги сравняваме. Скобите могат да направят намерението по-ясно.</p><section class="programs"><h2>8. Побира ли се покупката в бюджета?</h2><p>Общата цена е 12, а 12 <= 10 е невярно. Еквивалентна проверка е (quantity * unit_price) <= budget в Python и (quantity * unitPrice) <= budget в C#. Числовата формула е позната от предишните уроци.</p><div class="code-grid"><div><h3>Python</h3><pre><code data-language="python">quantity = 4
@@ -48,7 +48,7 @@ int budget = 10;
 int total = quantity * unitPrice;
 bool fitsBudget = total &lt;= budget;
 Console.WriteLine(total);
-Console.WriteLine(fitsBudget);</code></pre></div></div><p><strong>Изход на двете програми:</strong></p><pre class="output">12
+Console.WriteLine(fitsBudget);</code></pre></div></div><p><strong>Изход на програмата (Python и C#):</strong></p><pre class="output">12
 False</pre></section>
 <h2>9. Текст и съвместими типове</h2><p>С == и != можем да сравняваме и текстове. За обикновените низове в следващия пример главните и малките букви и интервалите имат значение. „Да“ и „да“ са различни текстове, както и „да“ и „да “ с интервал накрая.</p><section class="programs"><h2>10. Провери текстов запис</h2><p>Не се извършва автоматично изравняване на главни и малки букви. При текстов вход провери и дали потребителят не е добавил допълнителни интервали.</p><div class="code-grid"><div><h3>Python</h3><pre><code data-language="python">answer = &quot;Да&quot;
 print(answer == &quot;Да&quot;)
@@ -58,7 +58,7 @@ print(answer != &quot;да&quot;)</code></pre></div><div><h3>C#</h3><pre><code d
 string answer = &quot;Да&quot;;
 Console.WriteLine(answer == &quot;Да&quot;);
 Console.WriteLine(answer == &quot;да&quot;);
-Console.WriteLine(answer != &quot;да&quot;);</code></pre></div></div><p><strong>Изход на двете програми:</strong></p><pre class="output">True
+Console.WriteLine(answer != &quot;да&quot;);</code></pre></div></div><p><strong>Изход на програмата (Python и C#):</strong></p><pre class="output">True
 False
 True</pre></section>
 <p>За числово сравнение първо преобразувай числовия текст, както в урок 25. Числото 12 и текстът "12" не са едно и също. Python връща False при равенство между тези конкретни стойности, а пряко сравнение с == между int и string в C# не е допустимо. Не използвай текстов запис вместо числова величина.</p><p>При float и double точността е ограничена, както в урок 24. След пресмятане с дроби точното равенство може да не съответства на очакването от десетичната формула. Не приемай показаните два дробни знака от форматирането като доказателство за точна вътрешна стойност.</p>

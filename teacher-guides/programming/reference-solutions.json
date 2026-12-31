@@ -1,0 +1,181 @@
+[
+  {
+    "name": "30 — билети",
+    "python": "quantity = int(input())\nunit_price = float(input())\npercent = float(input())\nsubtotal = quantity * unit_price\ndiscount = subtotal * percent / 100\nfinal_total = subtotal - discount\nprint('Преди:', format(subtotal, '.2f'))\nprint('Отстъпка:', format(discount, '.2f'))\nprint('За плащане:', format(final_total, '.2f'))",
+    "csharp": "using System;\nusing System.Globalization;\n\nint quantity = int.Parse(Console.ReadLine() ?? \"\");\ndouble unitPrice = double.Parse(Console.ReadLine() ?? \"\", NumberStyles.Float, CultureInfo.InvariantCulture);\ndouble percent = double.Parse(Console.ReadLine() ?? \"\", NumberStyles.Float, CultureInfo.InvariantCulture);\ndouble subtotal = quantity * unitPrice;\ndouble discount = subtotal * percent / 100.0;\ndouble finalTotal = subtotal - discount;\nConsole.WriteLine(\"Преди: \" + subtotal.ToString(\"F2\", CultureInfo.InvariantCulture));\nConsole.WriteLine(\"Отстъпка: \" + discount.ToString(\"F2\", CultureInfo.InvariantCulture));\nConsole.WriteLine(\"За плащане: \" + finalTotal.ToString(\"F2\", CultureInfo.InvariantCulture));",
+    "tests": [
+      {
+        "input": "5\n8.40\n15\n",
+        "expected": "Преди: 42.00\nОтстъпка: 6.30\nЗа плащане: 35.70"
+      },
+      {
+        "input": "0\n8\n10\n",
+        "expected": "Преди: 0.00\nОтстъпка: 0.00\nЗа плащане: 0.00"
+      },
+      {
+        "input": "2\n10\n100\n",
+        "expected": "Преди: 20.00\nОтстъпка: 20.00\nЗа плащане: 0.00"
+      }
+    ]
+  },
+  {
+    "name": "44 — цена по диапазон",
+    "python": "n = int(input())\nif n < 0:\n    print('Невалиден брой')\nelif n < 8:\n    print(n * 6)\nelif n < 16:\n    print(n * 5)\nelse:\n    print(n * 4)",
+    "csharp": "using System;\nusing System.Globalization;\n\nint n = int.Parse(Console.ReadLine() ?? \"\");\nif (n < 0) { Console.WriteLine(\"Невалиден брой\"); }\nelse if (n < 8) { Console.WriteLine(n * 6); }\nelse if (n < 16) { Console.WriteLine(n * 5); }\nelse { Console.WriteLine(n * 4); }",
+    "tests": [
+      {
+        "input": "-1\n",
+        "expected": "Невалиден брой"
+      },
+      {
+        "input": "0\n",
+        "expected": "0"
+      },
+      {
+        "input": "7\n",
+        "expected": "42"
+      },
+      {
+        "input": "8\n",
+        "expected": "40"
+      },
+      {
+        "input": "15\n",
+        "expected": "75"
+      },
+      {
+        "input": "16\n",
+        "expected": "64"
+      }
+    ]
+  },
+  {
+    "name": "58 — средно на нечетните",
+    "python": "n = int(input())\ntotal = 0\ncount = 0\nfor i in range(n):\n    value = int(input())\n    if value % 2 != 0:\n        total = total + value\n        count = count + 1\nprint(total)\nprint(count)\nif count == 0:\n    print('Няма нечетни')\nelse:\n    print(format(total / count, '.2f'))",
+    "csharp": "using System;\nusing System.Globalization;\n\nint n = int.Parse(Console.ReadLine() ?? \"\");\nint total = 0;\nint count = 0;\nfor (int i = 0; i < n; i = i + 1)\n{\n    int value = int.Parse(Console.ReadLine() ?? \"\");\n    if (value % 2 != 0) { total = total + value; count = count + 1; }\n}\nConsole.WriteLine(total);\nConsole.WriteLine(count);\nif (count == 0) { Console.WriteLine(\"Няма нечетни\"); }\nelse { Console.WriteLine((total * 1.0 / count).ToString(\"F2\", CultureInfo.InvariantCulture)); }",
+    "tests": [
+      {
+        "input": "0\n",
+        "expected": "0\n0\nНяма нечетни"
+      },
+      {
+        "input": "3\n2\n4\n0\n",
+        "expected": "0\n0\nНяма нечетни"
+      },
+      {
+        "input": "1\n-3\n",
+        "expected": "-3\n1\n-3.00"
+      },
+      {
+        "input": "4\n-3\n2\n5\n0\n",
+        "expected": "2\n2\n1.00"
+      }
+    ]
+  },
+  {
+    "name": "71 — първо срещане и замяна",
+    "python": "values = [6, 2, 6, 9]\ntarget = int(input())\nreplacement = int(input())\nposition = -1\nfor i in range(len(values)):\n    if values[i] == target:\n        position = i\n        break\nif position == -1:\n    print('Не е намерено')\nelse:\n    values[position] = replacement\n    print('Индекс:', position)\nfor value in values:\n    print(value)",
+    "csharp": "using System;\nusing System.Globalization;\n\nint[] values = new int[] { 6, 2, 6, 9 };\nint target = int.Parse(Console.ReadLine() ?? \"\");\nint replacement = int.Parse(Console.ReadLine() ?? \"\");\nint position = -1;\nfor (int i = 0; i < values.Length; i = i + 1)\n{\n    if (values[i] == target) { position = i; break; }\n}\nif (position == -1) { Console.WriteLine(\"Не е намерено\"); }\nelse { values[position] = replacement; Console.WriteLine(\"Индекс: \" + position); }\nforeach (int value in values) { Console.WriteLine(value); }",
+    "tests": [
+      {
+        "input": "6\n4\n",
+        "expected": "Индекс: 0\n4\n2\n6\n9"
+      },
+      {
+        "input": "9\n1\n",
+        "expected": "Индекс: 3\n6\n2\n6\n1"
+      },
+      {
+        "input": "7\n0\n",
+        "expected": "Не е намерено\n6\n2\n6\n9"
+      },
+      {
+        "input": "6\n6\n",
+        "expected": "Индекс: 0\n6\n2\n6\n9"
+      }
+    ]
+  },
+  {
+    "name": "72 — заключителна задача",
+    "python": "n = int(input())\nif n < 0 or n > 7:\n    print(\"Невалидни данни\")\nelse:\n    values = []\n    valid = True\n    for i in range(n):\n        value = int(input())\n        values.append(value)\n        if value < -50 or value > 50:\n            valid = False\n    threshold = int(input())\n    if threshold < -50 or threshold > 50:\n        valid = False\n    if not valid:\n        print(\"Невалидни данни\")\n    else:\n        print(\"Брой:\", n)\n        if n == 0:\n            print(\"Няма измервания\")\n        else:\n            total = 0\n            minimum = values[0]\n            maximum = values[0]\n            for value in values:\n                total = total + value\n                if value < minimum:\n                    minimum = value\n                if value > maximum:\n                    maximum = value\n            print(\"Сума:\", total)\n            print(\"Средно:\", format(total / n, \".2f\"))\n            print(\"Минимум:\", minimum)\n            print(\"Максимум:\", maximum)\n        position = -1\n        for i in range(len(values)):\n            if values[i] >= threshold:\n                position = i\n                break\n        print(\"Индекс:\", position)\n        if position != -1:\n            values[position] = 0\n        print(\"След промяната:\")\n        for value in values:\n            print(value)",
+    "csharp": "using System;\nusing System.Globalization;\nint n = int.Parse(Console.ReadLine() ?? \"\");\nif (n < 0 || n > 7) { Console.WriteLine(\"Невалидни данни\"); }\nelse\n{\n    int[] values = new int[n];\n    bool valid = true;\n    for (int i = 0; i < n; i = i + 1)\n    {\n        values[i] = int.Parse(Console.ReadLine() ?? \"\");\n        if (values[i] < -50 || values[i] > 50) { valid = false; }\n    }\n    int threshold = int.Parse(Console.ReadLine() ?? \"\");\n    if (threshold < -50 || threshold > 50) { valid = false; }\n    if (!valid) { Console.WriteLine(\"Невалидни данни\"); }\n    else\n    {\n        Console.WriteLine(\"Брой: \" + n);\n        if (n == 0) { Console.WriteLine(\"Няма измервания\"); }\n        else\n        {\n            int total = 0;\n            int minimum = values[0];\n            int maximum = values[0];\n            foreach (int value in values)\n            {\n                total = total + value;\n                if (value < minimum) { minimum = value; }\n                if (value > maximum) { maximum = value; }\n            }\n            Console.WriteLine(\"Сума: \" + total);\n            Console.WriteLine(\"Средно: \" + (total * 1.0 / n).ToString(\"F2\", CultureInfo.InvariantCulture));\n            Console.WriteLine(\"Минимум: \" + minimum);\n            Console.WriteLine(\"Максимум: \" + maximum);\n        }\n        int position = -1;\n        for (int i = 0; i < values.Length; i = i + 1)\n        {\n            if (values[i] >= threshold) { position = i; break; }\n        }\n        Console.WriteLine(\"Индекс: \" + position);\n        if (position != -1) { values[position] = 0; }\n        Console.WriteLine(\"След промяната:\");\n        foreach (int value in values) { Console.WriteLine(value); }\n    }\n}",
+    "tests": [
+      {
+        "input": "4\n-2\n5\n0\n9\n5\n",
+        "expected": "Брой: 4\nСума: 12\nСредно: 3.00\nМинимум: -2\nМаксимум: 9\nИндекс: 1\nСлед промяната:\n-2\n0\n0\n9"
+      },
+      {
+        "input": "0\n5\n",
+        "expected": "Брой: 0\nНяма измервания\nИндекс: -1\nСлед промяната:"
+      },
+      {
+        "input": "1\n7\n7\n",
+        "expected": "Брой: 1\nСума: 7\nСредно: 7.00\nМинимум: 7\nМаксимум: 7\nИндекс: 0\nСлед промяната:\n0"
+      },
+      {
+        "input": "2\n-3\n1\n5\n",
+        "expected": "Брой: 2\nСума: -2\nСредно: -1.00\nМинимум: -3\nМаксимум: 1\nИндекс: -1\nСлед промяната:\n-3\n1"
+      },
+      {
+        "input": "3\n5\n5\n5\n5\n",
+        "expected": "Брой: 3\nСума: 15\nСредно: 5.00\nМинимум: 5\nМаксимум: 5\nИндекс: 0\nСлед промяната:\n0\n5\n5"
+      },
+      {
+        "input": "8\n",
+        "expected": "Невалидни данни"
+      },
+      {
+        "input": "1\n51\n5\n",
+        "expected": "Невалидни данни"
+      },
+      {
+        "input": "0\n51\n",
+        "expected": "Невалидни данни"
+      }
+    ]
+  },
+  {
+    "name": "30 — код за проследяване",
+    "python": "x = 9\ny = 4\nx = x + y\ny = x - y\nprint(x)\nprint(y)",
+    "csharp": "using System;\n\nint x = 9;\nint y = 4;\nx = x + y;\ny = x - y;\nConsole.WriteLine(x);\nConsole.WriteLine(y);",
+    "tests": [
+      {
+        "input": "",
+        "expected": "13\n9"
+      }
+    ]
+  },
+  {
+    "name": "44 — код за проследяване",
+    "python": "n = 15\nif n >= 12:\n    print(\"A\")\nif n % 3 == 0:\n    print(\"B\")\nelse:\n    print(\"C\")",
+    "csharp": "using System;\n\nint n = 15;\nif (n >= 12)\n{\n    Console.WriteLine(\"A\");\n}\nif (n % 3 == 0)\n{\n    Console.WriteLine(\"B\");\n}\nelse\n{\n    Console.WriteLine(\"C\");\n}",
+    "tests": [
+      {
+        "input": "",
+        "expected": "A\nB"
+      }
+    ]
+  },
+  {
+    "name": "58 — код за проследяване",
+    "python": "total = 0\ncount = 0\nfor i in range(2, 7):\n    if i % 2 != 0:\n        total = total + i\n        count = count + 1\nprint(total)\nprint(count)",
+    "csharp": "using System;\n\nint total = 0;\nint count = 0;\nfor (int i = 2; i <= 6; i = i + 1)\n{\n    if (i % 2 != 0)\n    {\n        total = total + i;\n        count = count + 1;\n    }\n}\nConsole.WriteLine(total);\nConsole.WriteLine(count);",
+    "tests": [
+      {
+        "input": "",
+        "expected": "8\n2"
+      }
+    ]
+  },
+  {
+    "name": "71 — код за проследяване",
+    "python": "values = [4, -1, 4]\ncount = 0\nfor i in range(len(values)):\n    if values[i] > 0:\n        count = count + 1\n    else:\n        values[i] = 7\nprint(count)\nfor value in values:\n    print(value)",
+    "csharp": "using System;\n\nint[] values = new int[] { 4, -1, 4 };\nint count = 0;\nfor (int i = 0; i < values.Length; i = i + 1)\n{\n    if (values[i] > 0)\n    {\n        count = count + 1;\n    }\n    else\n    {\n        values[i] = 7;\n    }\n}\nConsole.WriteLine(count);\nforeach (int value in values)\n{\n    Console.WriteLine(value);\n}",
+    "tests": [
+      {
+        "input": "",
+        "expected": "2\n4\n7\n4"
+      }
+    ]
+  }
+]
