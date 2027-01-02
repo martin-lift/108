@@ -1,0 +1,4 @@
+﻿ArtistId	Name
+1	North Wind
+2	City Lights
+3	River Band

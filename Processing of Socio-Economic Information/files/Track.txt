@@ -1,0 +1,7 @@
+﻿TrackId	Name	AlbumId	Milliseconds	UnitPrice
+1	First Light	1	180000	0.99
+2	Sunrise	1	240000	1.29
+3	Night Walk	2	210000	0.99
+4	Crossroads	3	300000	1.49
+5	Rain	3	150000	0.99
+6	Stream	4	120000	0.79
