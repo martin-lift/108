@@ -1,10 +1,5 @@
 <!doctype html>
-<html lang="bg">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 4: Стандарт HTTP | 11а клас — Уеб дизайн - Разширена подготовка</title>
-<style>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Стандарт HTTP | Уеб дизайн — разширена подготовка</title><style>
 :root{color-scheme:light;--ink:#24213a;--accent:#673d87;--soft:#f4f0f8;--line:#ded6e6;--ok:#1e6949}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -38,35 +33,26 @@ details{margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-radi
 footer{border-top:1px solid #ddd;margin-top:36px;padding-top:16px}
 @media(max-width:620px){.terms{grid-template-columns:1fr}.diagram{flex-direction:column}.exchange{gap:5px}.arrow{padding:6px}}
 @media print{body{font-size:12pt;max-width:none;margin:0}nav,footer,button{display:none}h2,h3{break-after:avoid}pre,.example,.note,.exercise,table{break-inside:avoid}}
-</style>
-<style>
+</style><style>
 /* Course links for 11a */
 .toplinks,.pager{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem}.course-context{font:16px/1.65 Arial,sans-serif;color:#24213a;background:#f5f0f8;border:1px solid #ddd4e6;border-radius:10px;padding:1rem 1.25rem;margin:1.5rem auto;max-width:940px;box-sizing:border-box}.course-context a{color:#673d87;overflow-wrap:anywhere}.course-context h2{font-size:1.25rem;color:#4b2867}.course-context li{margin:.5rem 0}.course-context .pager{background:transparent;box-shadow:none;border:0;padding:0}select{font:inherit;max-width:100%;padding:.4rem;margin:.35rem}.same-lesson{cursor:help;color:#673d87;font-weight:bold}.same-lesson:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #673d87;outline-offset:4px}
-</style></head>
-<body>
-<nav class="toplinks" aria-label="Учебни раздели"><a href="../index.html">Всички предмети</a><a href="../Web%20design%20-%20SPP/index.html">Уеб дизайн - СПП</a><a href="../Web%20design%20-%20Extended/index.html">Уеб дизайн - Разширена подготовка</a><a href="../Web%20design%20-%20Practice/index.html">Уеб дизайн - Учебна практика</a></nav>
-<main>
-<header>
-<p>11 а клас · Уеб дизайн · Разширена подготовка</p>
-<h1>Стандарт HTTP</h1>
-<p>Какво става между въвеждането на уеб адрес и появата на страницата на екрана?</p>
-<p><strong>След урока ще можеш:</strong> да обясниш HTTP; да различаваш заявка от отговор, HTTP от HTTPS и основните методи и кодове; да наблюдаваш реални заявки в браузър.</p>
-</header>
+</style><link rel="stylesheet" href="../web-design-course.css"></head><body><a class="skip" href="#main">Към съдържанието</a><header class="course-header"><p>Уеб дизайн — разширена подготовка · 11а клас · 2026/2027</p><h1>Стандарт HTTP</h1></header><main id="main"><section><h2>За какво е този урок?</h2><p>Темата обхваща hTTP заявка и отговор между браузъра и сървъра.</p><figure class="learning-diagram"><ol class="learning-flow"><li>Браузър</li><li>Заявка</li><li>Отговор</li></ol><figcaption>Браузър → Заявка → Отговор</figcaption></figure><p>Методи GET и POST, кодове за състояние 200, 404 и 500. Разлика между HTTP (Hypertext Transfer Protocol) и HTTPS (Hypertext Transfer Protocol Secure).</p></section><section><h2>Кратка опора за работата</h2><p>Уеб страница е отделен документ, а сайтът обединява свързани страници. Браузърът показва получените ресурси. Сървърът ги предоставя в отговор на заявка. Домейнът е име, хостингът е услуга за предоставяне на сайта, а пътят посочва ресурс.</p></section>
+
 
 <section>
-<h2>1. Какво е HTTP?</h2>
+<h2>Какво е HTTP?</h2>
 <p><strong>HTTP</strong> (<em>Hypertext Transfer Protocol</em>, „протокол за пренос на хипертекст“) е набор от правила за обмен на съобщения между <strong>клиент</strong> и <strong>сървър</strong> в уеб пространството. Протоколът се стандартизира от IETF (Инженерната работна група за интернет).</p>
 <div class="terms">
 <div class="term"><strong>Клиент</strong> Програма, която изпраща заявка. Най-често това е уеб браузър, но може да е и мобилно приложение.</div>
 <div class="term"><strong>Сървър</strong> Компютърна система или програма, която обработва заявката и връща отговор.</div>
-<div class="term"><strong>Ресурс</strong> Това, което искаме да получим или обработим: HTML страница, снимка, CSS, JavaScript или данни.</div>
-<div class="term"><strong>URL адрес</strong> Адрес, който указва къде се намира ресурсът, например <code>https://example.com/news</code>.</div>
+<div class="term"><strong>Ресурс</strong> Това, което искаме да получим или обработим: HTML (HyperText Markup Language) страница, снимка, CSS (Cascading Style Sheets), JavaScript или данни.</div>
+<div class="term"><strong>URL (Uniform Resource Locator) адрес</strong> Адрес, който указва къде се намира ресурсът, например <code>https://example.com/news</code>.</div>
 </div>
 <p class="note"><strong>Важно:</strong> <strong>HTML</strong> описва структурата на уеб страница. <strong>HTTP</strong> описва как се обменят заявки и отговори. Това не е едно и също.</p>
 </section>
 
 <section>
-<h2>2. Как се зарежда една страница?</h2>
+<h2>Как се зарежда една страница?</h2>
 <div class="diagram" role="group" aria-label="Схема: браузърът изпраща HTTP заявка към сървъра, а сървърът връща HTTP отговор">
 <div class="actor"><strong>Браузър (клиент)</strong> Потребителят отваря адрес</div>
 <div class="exchange"><div class="arrow">HTTP заявка →</div><div class="arrow">← HTTP отговор</div></div>
@@ -74,7 +60,7 @@ footer{border-top:1px solid #ddd;margin-top:36px;padding-top:16px}
 </div>
 <ol>
 <li>Пишеш <code>https://example.com/</code> в адресната лента.</li>
-<li>Браузърът намира адреса на сървъра чрез DNS (система за превръщане на имена на сайтове в мрежови адреси) и установява подходяща връзка.</li>
+<li>Браузърът намира адреса на сървъра чрез DNS (Domain Name System) (система за превръщане на имена на сайтове в мрежови адреси) и установява подходяща връзка.</li>
 <li>Браузърът изпраща <strong>HTTP заявка</strong> за страницата.</li>
 <li>Сървърът връща <strong>HTTP отговор</strong> със статус, заглавки и евентуално съдържание.</li>
 <li>Браузърът прочита HTML. Ако са необходими CSS, изображения или JavaScript, обикновено изпраща допълнителни заявки.</li>
@@ -83,7 +69,7 @@ footer{border-top:1px solid #ddd;margin-top:36px;padding-top:16px}
 </section>
 
 <section>
-<h2>3. Как изглежда HTTP заявка (от браузер към сървър)?</h2>
+<h2>Как изглежда HTTP заявка (от браузер към сървър)?</h2>
 <p>За да разберем структурата, ще използваме четимия текстов запис на <strong>HTTP/1.1</strong>. В по-новите версии съобщенията се пренасят по различен начин, но идеите за метод, адрес, заглавки и статус остават.</p>
 <pre><code>GET /index.html HTTP/1.1
 Host: example.com
@@ -100,7 +86,7 @@ Accept: text/html
 </section>
 
 <section>
-<h2>4. Как изглежда HTTP отговор (от сървър към браузер)?</h2>
+<h2>Как изглежда HTTP отговор (от сървър към браузер)?</h2>
 <pre><code>HTTP/1.1 200 OK
 Content-Type: text/html; charset=utf-8
 
@@ -117,14 +103,14 @@ Content-Type: text/html; charset=utf-8
 </section>
 
 <section>
-<h2>5. Най-използвани HTTP методи</h2>
+<h2>Най-използвани HTTP методи</h2>
 <p>Методът показва <strong>какво действие се иска</strong> от сървъра. Не всички сайтове поддържат всички методи.</p>
 <div class="table-scroll"><table>
 <thead><tr><th>Метод</th><th>За какво служи?</th><th>Пример</th></tr></thead>
 <tbody>
 <tr><td><strong>GET</strong></td><td>Получаване на ресурс, без заявено изменение на състоянието му</td><td>Отваряне на новина</td></tr>
 <tr><td><strong>POST</strong></td><td>Изпращане на данни за обработка</td><td>Изпращане на форма за регистрация</td></tr>
-<tr><td><strong>PUT</strong></td><td>Създаване или замяна на представянето на ресурс на даден адрес</td><td>Пълна замяна на запис чрез API</td></tr>
+<tr><td><strong>PUT</strong></td><td>Създаване или замяна на представянето на ресурс на даден адрес</td><td>Пълна замяна на запис чрез API (Application Programming Interface)</td></tr>
 <tr><td><strong>PATCH</strong></td><td>Частична промяна на ресурс (определен в отделен стандарт)</td><td>Промяна само на телефонния номер</td></tr>
 <tr><td><strong>DELETE</strong></td><td>Заявяване на премахване на връзката на ресурс с адреса му</td><td>Изтриване на запис чрез API</td></tr>
 <tr><td><strong>HEAD</strong></td><td>Като GET, но без съдържанието на отговора</td><td>Проверка на заглавки</td></tr>
@@ -140,7 +126,7 @@ Content-Type: text/html; charset=utf-8
 </section>
 
 <section>
-<h2>6. Какво означават кодовете на отговорите?</h2>
+<h2>Какво означават кодовете на отговорите?</h2>
 <p>Сървърът връща трицифрен <strong>HTTP статус код</strong>. Първата цифра указва общата група.</p>
 <div class="table-scroll"><table>
 <thead><tr><th>Група</th><th>Значение</th><th>Чести примери</th></tr></thead>
@@ -156,8 +142,8 @@ Content-Type: text/html; charset=utf-8
 </section>
 
 <section>
-<h2>7. HTTP и HTTPS – каква е разликата?</h2>
-<p><strong>HTTPS</strong> е HTTP комуникация, защитена с <strong>TLS</strong> (протокол за защита на връзката). Той осигурява криптиране на пренасяните данни, защита срещу незабелязана подмяна и проверка на самоличността на сървъра чрез сертификат.</p>
+<h2>HTTP и HTTPS – каква е разликата?</h2>
+<p><strong>HTTPS</strong> е HTTP комуникация, защитена с <strong>TLS (Transport Layer Security)</strong> (протокол за защита на връзката). Той осигурява криптиране на пренасяните данни, защита срещу незабелязана подмяна и проверка на самоличността на сървъра чрез сертификат.</p>
 <ul>
 <li><code>http://</code> – няма TLS защита на HTTP обмена.</li>
 <li><code>https://</code> – връзката е защитена чрез TLS.</li>
@@ -167,14 +153,14 @@ Content-Type: text/html; charset=utf-8
 </section>
 
 <section>
-<h2>8. Как HTTP помага на сайтовете да „помнят“?</h2>
+<h2>Как HTTP помага на сайтовете да „помнят“?</h2>
 <p>HTTP е <strong>протокол без състояние</strong> (<em>stateless</em>): сам по себе си не изисква сървърът да помни предишните заявки. На практика сайтовете създават сесии с помощта на <strong>бисквитки (cookies)</strong> или други механизми.</p>
 <p><strong>Пример:</strong> След влизане в училищен портал браузърът може да изпраща бисквитка със сесиен идентификатор при следващите заявки. Така сървърът разпознава сесията. Бисквитката не е самата парола.</p>
 <p>Сайтовете могат да използват и <strong>кеш</strong> — временно запазени копия на ресурси, за да не се изтеглят излишно при всяко посещение. HTTP заглавки като <code>Cache-Control</code> определят условията.</p>
 </section>
 
 <section>
-<h2>9. HTTP се използва и извън видимите уеб страници</h2>
+<h2>HTTP се използва и извън видимите уеб страници</h2>
 <p>Мобилни приложения и програми могат да изпращат HTTP заявки към <strong>API</strong> (<em>Application Programming Interface</em> — интерфейс, чрез който програми обменят данни). Често отговорът е <strong>JSON</strong>, а не HTML.</p>
 <pre><code>GET /api/klubove HTTP/1.1
 Host: school.example
@@ -188,7 +174,7 @@ Content-Type: application/json
 </section>
 
 <section>
-<h2>10. Практика: разгледай истинска HTTP заявка</h2>
+<h2>Практика: разгледай истинска HTTP заявка</h2>
 <p>Изпълни тези стъпки в Chrome, Edge или Firefox на компютър:</p>
 <ol>
 <li>Отвори този урок в браузър.</li>
@@ -206,7 +192,7 @@ Content-Type: application/json
 </section>
 
 <section>
-<h2>11. Практически задачи</h2>
+<h2>Практически задачи</h2>
 <ol>
 <li><strong>Разпознай:</strong> обясни с по едно изречение какво правят клиентът, сървърът и HTTP.</li>
 <li><strong>Намери:</strong> в Network избери заявка и запиши нейния метод, статус и две заглавки.</li>
@@ -219,7 +205,7 @@ Content-Type: application/json
 </section>
 
 <section>
-<h2>12. Въпроси за самопроверка</h2>
+<h2>Въпроси за самопроверка</h2>
 <details><summary>1. HTTP и HTML една и съща технология ли са?</summary><p>Не. HTTP определя обмена на заявки и отговори, а HTML описва структурата на страницата.</p></details>
 <details><summary>2. Каква е ролята на GET и POST?</summary><p>GET изисква представяне на ресурс. POST изпраща данни, които сървърът да обработи според правилата на конкретния адрес.</p></details>
 <details><summary>3. Каква е разликата между 404 и 500?</summary><p>404: исканият ресурс не е намерен. 500: вътрешна грешка на сървъра при обработката.</p></details>
@@ -229,16 +215,14 @@ Content-Type: application/json
 </section>
 
 <section>
-<h2>13. Допълнителни материали</h2>
+<h2>Допълнителни материали</h2>
 <ul>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener noreferrer">MDN: Overview of HTTP</a> — обяснения и схеми (английски).</li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages" target="_blank" rel="noopener noreferrer">MDN: HTTP messages</a> — устройство на заявка и отговор (английски).</li>
 <li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">RFC 9110: HTTP Semantics</a> — техническият стандарт за методи, статуси и семантика (английски).</li>
 </ul>
 </section>
-<section class="course-context"><h2>Връзка с другите предмети</h2><p>Основните знания от СПП се допълват в разширената подготовка и се прилагат в учебната практика. Свързани уроци:</p><ul><li><a href="../Web%20design%20-%20SPP/03-Domain-Name-and-Web-Hosting.html">Уеб дизайн - СПП — урок 3: Избор на име и регистриране на уеб сайт</a></li><li><a href="../Web%20design%20-%20Practice/03-Website-Plan-Practical-Exercise.html">Уеб дизайн - Учебна практика — урок 3: Практическо упражнение: План за сайт &quot;Кандидат-шофьори&quot;</a></li></ul><nav class="pager" aria-label="Последователност на уроците"><a rel="prev" href="03-UX-Website-Design.html">← Урок 3</a><a href="index.html">Всички уроци</a><a rel="next" href="05-Web-Fonts.html">Урок 5 →</a></nav></section></main>
-<footer>11а клас · Уеб дизайн - Разширена подготовка · Урок 4 · 2026/2027</footer>
-<script>
+<section><h2>Приложение към „Кандидат-шофьори“</h2><p><strong>Разчети примерна HTTP заявка и отговор.</strong></p><p>Първо повторете решената част. След това променете само един елемент и предвидете резултата. Накрая изпълнете задачата със собствените данни на проекта.</p><p><strong>Проверка:</strong> Свържи метода, статуса и ресурса без да ги смесваш.</p><p>Запазете работещия резултат. Запишете една направена промяна и как установихте, че тя помага.</p></section><section><h2>Запомнете</h2><ul><li>Уеб страница е отделен документ, а сайтът обединява свързани страници.</li><li>Браузърът показва получените ресурси.</li><li>Сървърът ги предоставя в отговор на заявка.</li></ul></section><nav class="lesson-nav" aria-label="Уроци"><a rel="prev" href="03-UX-Website-Design.html">← UX (User Experience) при проектиране на сайтове</a><a href="index.html">Всички уроци</a><a rel="next" href="05-Web-Fonts.html">Шрифтове – особености при ползване във веб →</a></nav></main><script>
 (function () {
   "use strict";
   var button = document.getElementById("send-request");
@@ -258,6 +242,4 @@ Content-Type: application/json
     } finally {button.disabled = false;}
   });
 }());
-</script>
-</body>
-</html>
+</script><footer class="course-footer">Уеб дизайн — разширена подготовка · Учебни материали</footer></body></html>

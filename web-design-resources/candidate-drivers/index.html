@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="bg">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Кандидат-шофьори — учебен пример</title><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head>
+<body>
+<header><h1>Кандидат-шофьори</h1><p>Учебен пример за организация на подготовката.</p>
+<nav class="menu" aria-label="Основно меню"><a href="index.html" aria-current="page">Начало</a><a href="preparation.html">Подготовка</a><a href="schedule.html">График</a><a href="contact.html">Контакт</a></nav>
+<button id="theme-button" type="button" aria-pressed="false">Включи тъмна тема</button></header>
+<main>
+<section><h2>Планирайте подготовката</h2><p>Намерете примерен график и подредете материалите си. Сайтът не провежда официален изпит.</p><a href="schedule.html">Вижте графика</a>
+<button id="info-button" type="button" aria-expanded="false" aria-controls="info-panel">Покажи пояснението</button><p id="info-panel" hidden>Датите, цените и контактите са измислени учебни данни.</p></section>
+<section><h2>Намерете материал</h2><label for="resource-search">Търсене по заглавие</label><input id="resource-search" type="search"><ul id="resources"><li>Учебни материали</li><li>График на занятията</li><li>Организация на подготовката</li></ul><p id="search-result" role="status">Показани материали: 3.</p></section>
+<section><h2>Калкулатор с учебни цени</h2><p>Примерът показва изчисление, а не търговска оферта.</p><form id="price-form"><label for="price">Цена</label><input id="price" name="price" type="number" min="0" step="0.01" value="100" required><label for="discount">Отстъпка (%)</label><input id="discount" name="discount" type="number" min="0" max="100" step="0.1" value="10" required><button type="submit">Изчисли</button><p id="price-result" role="status">Въведете данни и изчислете.</p></form></section>
+</main><footer><p>Учебен проект. Използвайте собствени разрешени материали.</p></footer></body></html>
